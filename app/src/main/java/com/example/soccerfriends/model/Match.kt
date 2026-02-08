@@ -1,0 +1,7 @@
+package com.example.soccerfriends.model
+
+data class Match (
+    val local: Team,
+    val visitor: Team,
+    val timeText: String
+)

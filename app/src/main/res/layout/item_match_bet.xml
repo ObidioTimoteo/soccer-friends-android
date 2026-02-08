@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/MatchCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+        
+        <!-- Fila para los equipos -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            
+            <ImageView
+                android:id="@+id/imgLocal"
+                android:layout_width="32dp"
+                android:layout_height="20dp"
+                android:contentDescription="Bandera local"/>
+
+            <TextView
+                android:id="@+id/txtLocal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/TeamNameText"
+                android:layout_marginStart="8dp"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginEnd="8dp"/>
+
+            <TextView
+                android:id="@+id/txtVisitor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/TeamNameText"
+                android:layout_marginStart="8dp"/>
+
+            <ImageView
+                android:id="@+id/imgVisitor"
+                android:layout_width="32dp"
+                android:layout_height="20dp"
+                android:contentDescription="Bandera visitante"/>
+        </LinearLayout>
+
+        <!-- Hora del partido -->
+        <TextView
+            android:id="@+id/txtMatchTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/MatchTimeText"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="🕒 18:00 · Hora peninsular" />
+
+
+        <!-- Marcador -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="16dp">
+
+            <NumberPicker
+                android:id="@+id/scoreLocal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-"
+                style="@style/ScoreText"
+                android:layout_marginHorizontal="12dp"/>
+
+            <NumberPicker
+                android:id="@+id/scoreVisitor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- Puntos -->
+        <TextView
+            android:id="@+id/txtPointsInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/SecondaryInfoText"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Resultado exacto: 3 pts · Signo: 1 pt"/>
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
+    
+    
+
+
