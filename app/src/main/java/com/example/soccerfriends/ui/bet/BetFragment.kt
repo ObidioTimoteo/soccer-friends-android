@@ -1,14 +1,18 @@
 package com.example.soccerfriends.ui.bet
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.Recycler
 import com.example.soccerfriends.R
-import com.example.soccerfriends.model.Match
-import com.example.soccerfriends.model.Team
+import com.example.soccerfriends.data.remote.RetrofitClient
+import com.example.soccerfriends.model.domain.Match
+import com.example.soccerfriends.model.domain.Team
+import com.example.soccerfriends.util.toDomainMatch
+import kotlinx.coroutines.launch
 
 class BetFragment : Fragment(R.layout.fragment_bet) {
 
@@ -17,6 +21,42 @@ class BetFragment : Fragment(R.layout.fragment_bet) {
 
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerMatches)
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
+
+        lifecycleScope.launch {
+            try {
+                val jornadaRemote = RetrofitClient.api.getJornada1()
+
+                Log.d("DEBUG", "Jornada recibida: ${jornadaRemote.nombre}")
+                Log.d("DEBUG", "Partidos: ${jornadaRemote.partidos.size}")
+
+                val matches = jornadaRemote.partidos.map {
+                    it.toDomainMatch()
+                }
+
+                recyclerView.adapter = BetAdapter(matches)
+
+            } catch (e: Exception) {
+                Log.e("DEBUG", "Error cargando jornada", e)
+            }
+        }
+
+        /*
+        lifecycleScope.launch {
+            try {
+                val jornadaRemote = RetrofitClient.api.getJornada1()
+
+                val matches = jornadaRemote.partidos.map {
+                    it.toDomainMatch()
+                }
+
+                recyclerView.adapter = BetAdapter(matches)
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+        }
+
 
         // Partido
         val fakeMatch = Match(
@@ -80,9 +120,9 @@ class BetFragment : Fragment(R.layout.fragment_bet) {
             )
         )
 
+        */
 
-
-        recyclerView.adapter = BetAdapter(matches)
+        // recyclerView.adapter = BetAdapter(matches)
 
     }
 }

@@ -8,7 +8,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.soccerfriends.R
-import com.example.soccerfriends.model.Match
+import com.example.soccerfriends.model.domain.Match
 
 class BetAdapter (
     private val matches: List<Match>

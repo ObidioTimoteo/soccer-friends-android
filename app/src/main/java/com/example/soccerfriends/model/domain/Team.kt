@@ -1,4 +1,4 @@
-package com.example.soccerfriends.model
+package com.example.soccerfriends.model.domain
 
 data class Team (
     val name: String,
