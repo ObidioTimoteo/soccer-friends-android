@@ -14,6 +14,6 @@ fun MatchRemote.toDomainMatch(): Match {
             name = this.visitante.nombre,
             flagUrl = this.visitante.bandera
         ),
-        timeText = formatKickoffTime(this.kickoffUtc)
+        dateTimeText = "📅 $fecha · 🕒 $kickoffHoraEspana · Hora peninsular"
     )
 }

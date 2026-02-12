@@ -11,7 +11,7 @@ import com.example.soccerfriends.R
 import com.example.soccerfriends.model.domain.Match
 
 class BetAdapter (
-    private val matches: List<Match>
+    private var matches: List<Match>
 ) : RecyclerView.Adapter<BetAdapter.MatchViewHolder>() {
 
     inner class MatchViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -29,14 +29,19 @@ class BetAdapter (
     }
 
     override fun onBindViewHolder(holder: MatchViewHolder, position: Int) {
-        val match = matches[position]
+        var match = matches[position]
 
         holder.txtLocal.text = match.local.name
         holder.txtVisitor.text = match.visitor.name
-        holder.txtMatchTime.text = match.timeText
+        holder.txtMatchTime.text = match.dateTimeText
         Glide.with(holder.imgLocal).load(match.local.flagUrl).into(holder.imgLocal)
         Glide.with(holder.imgVisitor).load(match.visitor.flagUrl).into(holder.imgVisitor)
     }
 
     override fun getItemCount(): Int = matches.size
+
+    fun updateMatches(newMatches: List<Match>) {
+        matches = newMatches
+        notifyDataSetChanged()
+    }
 }
